@@ -1,0 +1,28 @@
+Test Case ID,Test Step,Test Description,Expected Result,Actual Status
+TC_001,1,"Open SauceDemo website","Website should open successfully",PASS
+TC_002,2,"Login successfully","User should navigate to inventory page",PASS
+TC_003,3,"Add first 4 products","Four products should be added to cart",PASS
+TC_004,4,"Open shopping cart","Cart should display four products",PASS
+TC_005,5,"Click checkout","Checkout information page should open",PASS
+TC_006,6,"Enter checkout information","First name, last name and postal code should be entered",PASS
+TC_007,7,"Submit checkout information","Checkout overview page should open",PASS
+TC_008,8,"Verify checkout overview","Four products should appear in checkout overview",PASS
+TC_009,9,"Complete order","Order should be completed successfully",PASS
+TC_001,1,"Open SauceDemo website","Website should open successfully",PASS
+TC_002,2,"Login successfully","User should navigate to inventory page",PASS
+TC_003,3,"Add first 4 products","Four products should be added to cart",PASS
+TC_004,4,"Open shopping cart","Cart should display four products",PASS
+TC_005,5,"Click checkout","Checkout information page should open",PASS
+TC_006,6,"Enter checkout information","First name, last name and postal code should be entered",PASS
+TC_001,1,"Open SauceDemo website","Website should open successfully",PASS
+TC_007,7,"Submit checkout information","Checkout overview page should open",PASS
+TC_008,8,"Verify checkout overview","Four products should appear in checkout overview",PASS
+TC_009,9,"Complete order","Order should be completed successfully",PASS
+TC_002,2,"Login successfully","User should navigate to inventory page",PASS
+TC_003,3,"Add first 4 products","Four products should be added to cart",PASS
+TC_004,4,"Open shopping cart","Cart should display four products",PASS
+TC_005,5,"Click checkout","Checkout information page should open",PASS
+TC_006,6,"Enter checkout information","First name, last name and postal code should be entered",PASS
+TC_007,7,"Submit checkout information","Checkout overview page should open",PASS
+TC_008,8,"Verify checkout overview","Four products should appear in checkout overview",PASS
+TC_009,9,"Complete order","Order should be completed successfully",PASS

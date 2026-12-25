@@ -1,0 +1,284 @@
+import { test, expect } from "@playwright/test";
+import fs from "fs";
+import path from "path";
+
+// CSV file configuration
+const csvFile = path.join(process.cwd(), "test-results.csv");
+
+// CSV Header
+const csvHeader =
+  "Test Case ID,Test Step,Test Description,Expected Result,Actual Status\n";
+
+// Initialize CSV file
+if (!fs.existsSync(csvFile)) {
+  fs.writeFileSync(csvFile, csvHeader);
+}
+
+// Function to write test results into CSV
+function writeCSV(id, step, description, expected, status) {
+  const row =
+    [id, step, `"${description}"`, `"${expected}"`, status].join(",") + "\n";
+
+  fs.appendFileSync(csvFile, row);
+}
+
+test("SauceDemo - Complete Shopping Checkout", async ({ page }) => {
+  // Step 1: Open website
+  try {
+    await page.goto("https://www.saucedemo.com/");
+
+    await expect(page).toHaveURL(/saucedemo/);
+
+    writeCSV(
+      "TC_001",
+      1,
+      "Open SauceDemo website",
+      "Website should open successfully",
+      "PASS"
+    );
+  } catch (error) {
+    writeCSV(
+      "TC_001",
+      1,
+      "Open SauceDemo website",
+      "Website should open successfully",
+      "FAIL"
+    );
+    throw error;
+  }
+
+  // Step 2: Login
+  try {
+    await page.locator('[data-test="username"]').fill("standard_user");
+    await page.locator('[data-test="password"]').fill("secret_sauce");
+    await page.locator('[data-test="login-button"]').click();
+
+    await expect(page).toHaveURL(/inventory/);
+
+    await page.screenshot({
+      path: "screenshots/01-login-success.png",
+      fullPage: true,
+    });
+
+    writeCSV(
+      "TC_002",
+      2,
+      "Login successfully",
+      "User should navigate to inventory page",
+      "PASS"
+    );
+  } catch (error) {
+    writeCSV(
+      "TC_002",
+      2,
+      "Login successfully",
+      "User should navigate to inventory page",
+      "FAIL"
+    );
+    throw error;
+  }
+
+  // Step 3: Add first 4 products
+  try {
+    const products = page.locator(".inventory_item");
+
+    for (let i = 0; i < 4; i++) {
+      await products.nth(i).locator("button").click();
+    }
+
+    await expect(page.locator(".shopping_cart_badge")).toHaveText("4");
+
+    await page.screenshot({
+      path: "screenshots/02-products-added.png",
+      fullPage: true,
+    });
+
+    writeCSV(
+      "TC_003",
+      3,
+      "Add first 4 products",
+      "Four products should be added to cart",
+      "PASS"
+    );
+  } catch (error) {
+    writeCSV(
+      "TC_003",
+      3,
+      "Add first 4 products",
+      "Four products should be added to cart",
+      "FAIL"
+    );
+    throw error;
+  }
+
+  // Step 4: Open shopping cart
+  try {
+    await page.locator(".shopping_cart_link").click();
+
+    await expect(page).toHaveURL(/cart/);
+    await expect(page.locator(".cart_item")).toHaveCount(4);
+
+    await page.screenshot({
+      path: "screenshots/03-shopping-cart.png",
+      fullPage: true,
+    });
+
+    writeCSV(
+      "TC_004",
+      4,
+      "Open shopping cart",
+      "Cart should display four products",
+      "PASS"
+    );
+  } catch (error) {
+    writeCSV(
+      "TC_004",
+      4,
+      "Open shopping cart",
+      "Cart should display four products",
+      "FAIL"
+    );
+    throw error;
+  }
+
+  // Step 5: Click checkout
+  try {
+    await page.locator('[data-test="checkout"]').click();
+
+    await expect(page).toHaveURL(/checkout-step-one/);
+
+    writeCSV(
+      "TC_005",
+      5,
+      "Click checkout",
+      "Checkout information page should open",
+      "PASS"
+    );
+  } catch (error) {
+    writeCSV(
+      "TC_005",
+      5,
+      "Click checkout",
+      "Checkout information page should open",
+      "FAIL"
+    );
+    throw error;
+  }
+
+  // Step 6: Enter checkout information
+  try {
+    await page.locator('[data-test="firstName"]').fill("John");
+    await page.locator('[data-test="lastName"]').fill("Doe");
+    await page.locator('[data-test="postalCode"]').fill("500032");
+
+    await page.screenshot({
+      path: "screenshots/04-checkout-information.png",
+      fullPage: true,
+    });
+
+    writeCSV(
+      "TC_006",
+      6,
+      "Enter checkout information",
+      "First name, last name and postal code should be entered",
+      "PASS"
+    );
+  } catch (error) {
+    writeCSV(
+      "TC_006",
+      6,
+      "Enter checkout information",
+      "Checkout details should be entered successfully",
+      "FAIL"
+    );
+    throw error;
+  }
+
+  // Step 7: Click Continue
+  try {
+    await page.locator('[data-test="continue"]').click();
+
+    await expect(page).toHaveURL(/checkout-step-two/);
+
+    await page.screenshot({
+      path: "screenshots/05-checkout-overview.png",
+      fullPage: true,
+    });
+
+    writeCSV(
+      "TC_007",
+      7,
+      "Submit checkout information",
+      "Checkout overview page should open",
+      "PASS"
+    );
+  } catch (error) {
+    writeCSV(
+      "TC_007",
+      7,
+      "Submit checkout information",
+      "Checkout overview page should open",
+      "FAIL"
+    );
+    throw error;
+  }
+
+  // Step 8: Verify checkout overview
+  try {
+    await expect(page.locator(".cart_item")).toHaveCount(4);
+    await expect(page.locator(".title")).toHaveText("Checkout: Overview");
+
+    writeCSV(
+      "TC_008",
+      8,
+      "Verify checkout overview",
+      "Four products should appear in checkout overview",
+      "PASS"
+    );
+  } catch (error) {
+    writeCSV(
+      "TC_008",
+      8,
+      "Verify checkout overview",
+      "Four products should appear in checkout overview",
+      "FAIL"
+    );
+    throw error;
+  }
+
+  // Step 9: Finish checkout
+  try {
+    await page.locator('[data-test="finish"]').click();
+
+    await expect(page).toHaveURL(/checkout-complete/);
+
+    await expect(page.locator(".complete-header")).toHaveText(
+      "Thank you for your order!"
+    );
+
+    await page.screenshot({
+      path: "screenshots/06-order-completed.png",
+      fullPage: true,
+    });
+
+    writeCSV(
+      "TC_009",
+      9,
+      "Complete order",
+      "Order should be completed successfully",
+      "PASS"
+    );
+  } catch (error) {
+    writeCSV(
+      "TC_009",
+      9,
+      "Complete order",
+      "Order should be completed successfully",
+      "FAIL"
+    );
+    throw error;
+  }
+
+  console.log("All test cases executed successfully!");
+  console.log("CSV report generated:", csvFile);
+});
